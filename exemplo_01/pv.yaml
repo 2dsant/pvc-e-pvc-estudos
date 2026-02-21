@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: fiap-pv
+  labels:
+    name: fiap-pv
+spec:
+  capacity:
+    storage: 5Mi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-storage  
+  persistentVolumeReclaimPolicy: Retain 
+  hostPath:
+    path: /run/desktop/mnt/host/c/FIAP/Aulas/02-microsservicos-e-orquestracao-de-containers/02-kubernetes/aula-06/topic-02/exemplo_01/data
+    type: Directory
